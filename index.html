@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Lời Nhắn Yêu Thương - Y2K Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Y2K Global Styles */
+        :root {
+            --hot-pink: #ff69b4;
+            --baby-pink: #ffc0cb;
+            --neon-pink: #ff1493;
+            --pixel-font: 'VT323', monospace;
+            --retro-font: 'Press Start 2P', cursive;
+        }
+
+        body {
+            background-color: #ffe6ea;
+            background-image: 
+                linear-gradient(#ff9eb5 1px, transparent 1px),
+                linear-gradient(90deg, #ff9eb5 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: var(--pixel-font);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><text y="18" font-size="20">💖</text></svg>'), auto;
+        }
+
+        /* Retro Windows Box Shadow */
+        .retro-box {
+            background: #ffe6f2;
+            border: 2px solid #ff69b4;
+            box-shadow: 
+                4px 4px 0px #ff1493,
+                8px 8px 0px rgba(255, 20, 147, 0.3);
+            border-radius: 4px;
+        }
+
+        /* Cassette Tape CSS Art */
+        .cassette {
+            width: 300px;
+            height: 190px;
+            background: #333;
+            border-radius: 15px;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .cassette:active {
+            transform: scale(0.98);
+        }
+
+        .cassette-body {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            background: linear-gradient(135deg, #ff69b4, #ffb6c1);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 15px;
+            border: 2px solid #ff1493;
+        }
+
+        .cassette-label {
+            width: 85%;
+            height: 35px;
+            background: white;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'VT323', monospace;
+            font-size: 1.5rem;
+            color: #ff1493;
+            border: 1px dashed #ff69b4;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cassette-window {
+            width: 70%;
+            height: 60px;
+            background: #222;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: relative;
+            border: 2px solid #555;
+            overflow: hidden;
+        }
+
+        .cassette-window::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.1) 100%);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .reel {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Tape connection */
+        .tape-strip {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 40px;
+            background: #111;
+            z-index: 0;
+            border-radius: 50%;
+            top: 20px;
+        }
+
+        .reel-teeth {
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at center, transparent 30%, #333 31%, #333 40%, transparent 41%),
+                conic-gradient(from 0deg, transparent 0deg 10deg, #333 10deg 50deg, transparent 50deg 60deg, #333 60deg 100deg, transparent 100deg 110deg, #333 110deg 150deg, transparent 150deg 160deg, #333 160deg 200deg, transparent 200deg 210deg, #333 210deg 250deg, transparent 250deg 260deg, #333 260deg 300deg, transparent 300deg 310deg, #333 310deg 350deg, transparent 350deg 360deg);
+            border-radius: 50%;
+        }
+
+        /* Animation class */
+        .playing .reel-teeth {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .screw {
+            width: 8px;
+            height: 8px;
+            background: silver;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: inset 1px 1px 1px rgba(0,0,0,0.5);
+        }
+        .screw.tl { top: 5px; left: 5px; }
+        .screw.tr { top: 5px; right: 5px; }
+        .screw.bl { bottom: 5px; left: 5px; }
+        .screw.br { bottom: 5px; right: 5px; }
+
+        /* Custom Input File */
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        
+        .file-input-wrapper input[type=file] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Blinking Text */
+        .blink {
+            animation: blinker 1s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+
+        /* Marquee Effect for Label */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 10s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+        
+        /* Floating hearts background */
+        .floating-heart {
+            position: fixed;
+            color: rgba(255, 105, 180, 0.4);
+            animation: floatUp 10s linear infinite;
+            z-index: -1;
+            font-size: 20px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 640px) {
+            .cassette { transform: scale(0.9); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center min-h-screen py-8 relative">
+
+    <!-- Sparkles/Hearts Container (JS will populate) -->
+    <div id="hearts-container"></div>
+
+    <!-- Main Container -->
+    <div class="w-full max-w-md px-4">
+        
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-5xl text-pink-600 mb-2 drop-shadow-md" style="font-family: var(--retro-font);">
+                Y2K <span class="text-pink-400">MIX</span>
+            </h1>
+            <div class="text-xl bg-white inline-block px-2 border border-pink-500">
+                <span class="blink">★ Gửi lời yêu thương ★</span>
+            </div>
+        </header>
+
+        <!-- VIEW 1: UPLOAD (Creator Mode) -->
+        <div id="creator-view" class="retro-box p-6 flex flex-col items-center gap-6 transition-all duration-500">
+            <div class="text-center text-2xl text-pink-700">
+                1. Chọn file ghi âm
+            </div>
+            
+            <div class="file-input-wrapper">
+                <button class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-6 rounded-none border-b-4 border-pink-700 active:border-b-0 active:mt-1 font-mono text-xl">
+                    <i class="fas fa-folder-open mr-2"></i> Tải Lên (MP3/WAV)
+                </button>
+                <input type="file" id="audio-upload" accept="audio/*" />
+            </div>
+            <p id="file-name" class="text-gray-500 text-lg italic h-6">Chưa chọn tệp...</p>
+
+            <div class="w-full">
+                <label class="block text-pink-700 text-xl mb-2 text-center">2. Nhập lời nhắn trên băng</label>
+                <input type="text" id="tape-label-input" maxlength="25" placeholder="Ví dụ: Gửi Crush <3" 
+                    class="w-full bg-white border-2 border-pink-400 text-pink-600 text-xl p-2 text-center outline-none focus:border-pink-600 font-mono" />
+            </div>
+
+            <button onclick="createTape()" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-4 rounded-none border-b-4 border-indigo-700 active:border-b-0 active:mt-1 mt-4 text-2xl">
+                ★ TẠO BĂNG CASSETTE ★
+            </button>
+        </div>
+
+        <!-- VIEW 2: SHARE (Success Mode) -->
+        <div id="share-view" class="hidden retro-box p-6 flex flex-col items-center gap-4 text-center">
+            <h2 class="text-3xl text-pink-600 font-bold">Đã đóng gói!</h2>
+            <p class="text-xl">Băng của bạn đã sẵn sàng để gửi.</p>
+            <div class="bg-white p-2 border border-dashed border-gray-400 w-full break-all font-mono text-sm text-gray-500 select-all">
+                https://y2k-love.vn/share/cassette-123...
+            </div>
+            <p class="text-sm text-red-400 italic">(Đây là link giả lập cho demo)</p>
+            <button onclick="openPlayer()" class="bg-green-500 text-white py-2 px-4 border-b-4 border-green-700 active:border-b-0 text-xl">
+                <i class="fas fa-play mr-2"></i> Mở băng ngay
+            </button>
+            <button onclick="resetApp()" class="text-pink-500 underline text-lg">Làm lại</button>
+        </div>
+
+        <!-- VIEW 3: PLAYER (Recipient Mode) -->
+        <div id="player-view" class="hidden flex flex-col items-center w-full transition-opacity duration-1000 opacity-0">
+            
+            <!-- Message Balloon -->
+            <div class="bg-white border-2 border-black p-4 mb-8 relative rounded-lg max-w-xs text-center shadow-[4px_4px_0px_rgba(0,0,0,0.2)]">
+                <p class="text-2xl text-pink-600 leading-none">"Cậu có một tin nhắn thoại nè!"</p>
+                <div class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-white border-r-2 border-b-2 border-black rotate-45"></div>
+            </div>
+
+            <!-- The Cassette -->
+            <div class="cassette" id="cassette-tape" onclick="togglePlay()">
+                <div class="cassette-body">
+                    <!-- Screws -->
+                    <div class="screw tl"></div>
+                    <div class="screw tr"></div>
+                    <div class="screw bl"></div>
+                    <div class="screw br"></div>
+
+                    <!-- Label -->
+                    <div class="cassette-label">
+                        <div class="marquee-container">
+                            <div class="marquee-content" id="tape-label-display">
+                                NO TAPE LOADED
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reels Window -->
+                    <div class="cassette-window">
+                        <div class="tape-strip"></div>
+                        <div class="reel">
+                            <div class="reel-teeth"></div>
+                        </div>
+                        <div class="reel">
+                            <div class="reel-teeth"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-2 text-white text-xs tracking-widest font-bold opacity-70">STEREO SOUND 60MIN</div>
+                </div>
+            </div>
+
+            <!-- Controls Info -->
+            <div class="mt-8 text-center">
+                <p id="status-text" class="text-xl text-pink-700 blink font-bold">CLICK VÀO BĂNG ĐỂ NGHE ▶</p>
+                <div class="mt-4 flex gap-4 justify-center">
+                    <button onclick="stopAudio()" class="bg-gray-200 p-3 rounded-full border-2 border-gray-400 hover:bg-gray-300">
+                        <i class="fas fa-stop text-gray-600"></i>
+                    </button>
+                    <button onclick="replayAudio()" class="bg-gray-200 p-3 rounded-full border-2 border-gray-400 hover:bg-gray-300">
+                        <i class="fas fa-redo text-gray-600"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="resetApp()" class="mt-12 text-white bg-pink-400 px-4 py-1 rounded-full text-lg hover:bg-pink-500">
+                ← Tạo băng mới
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audio-player"></audio>
+
+    <footer class="mt-12 text-pink-400 text-lg">
+        Made with <i class="fas fa-heart text-red-400 animate-pulse"></i> by Gemini
+    </footer>
+
+    <script>
+        // --- Variables ---
+        const audioUpload = document.getElementById('audio-upload');
+        const fileNameDisplay = document.getElementById('file-name');
+        const tapeLabelInput = document.getElementById('tape-label-input');
+        const tapeLabelDisplay = document.getElementById('tape-label-display');
+        
+        const creatorView = document.getElementById('creator-view');
+        const shareView = document.getElementById('share-view');
+        const playerView = document.getElementById('player-view');
+        
+        const cassetteTape = document.getElementById('cassette-tape');
+        const audioPlayer = document.getElementById('audio-player');
+        const statusText = document.getElementById('status-text');
+
+        let isPlaying = false;
+        let audioUrl = null;
+
+        // --- Background Effects ---
+        function createFloatingHearts() {
+            const container = document.getElementById('hearts-container');
+            const symbols = ['❤', '★', '✦', '✿'];
+            
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.classList.add('floating-heart');
+                el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                el.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                container.appendChild(el);
+
+                // Cleanup
+                setTimeout(() => {
+                    el.remove();
+                }, 10000);
+            }, 500);
+        }
+        createFloatingHearts();
+
+        // --- Step 1: Handle Upload ---
+        audioUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                fileNameDisplay.innerText = "Đã chọn: " + file.name;
+                // Create a temporary URL for the uploaded file
+                audioUrl = URL.createObjectURL(file);
+                audioPlayer.src = audioUrl;
+            }
+        });
+
+        // --- Step 2: Create "Tape" ---
+        function createTape() {
+            if (!audioUrl) {
+                // Shake effect for error
+                creatorView.classList.add('translate-x-2');
+                setTimeout(() => creatorView.classList.remove('translate-x-2'), 100);
+                fileNameDisplay.innerText = "⚠ Bạn chưa chọn file nhạc!";
+                fileNameDisplay.classList.add('text-red-500');
+                return;
+            }
+
+            const labelText = tapeLabelInput.value.trim() || "BĂNG CỦA TUI";
+            tapeLabelDisplay.innerText = labelText + " ★ " + labelText + " ★ "; // Repeat for marquee
+
+            // Switch views
+            creatorView.classList.add('hidden');
+            shareView.classList.remove('hidden');
+        }
+
+        // --- Step 3: Open Player ---
+        function openPlayer() {
+            shareView.classList.add('hidden');
+            playerView.classList.remove('hidden');
+            
+            // Fade in effect
+            setTimeout(() => {
+                playerView.classList.remove('opacity-0');
+            }, 100);
+        }
+
+        // --- Player Logic ---
+        function togglePlay() {
+            if (!audioUrl) return;
+
+            if (isPlaying) {
+                pauseAudio();
+            } else {
+                playAudio();
+            }
+        }
+
+        function playAudio() {
+            audioPlayer.play();
+            cassetteTape.classList.add('playing');
+            statusText.innerHTML = '<span class="text-green-500">ĐANG PHÁT... ♫</span>';
+            statusText.classList.remove('blink');
+            isPlaying = true;
+        }
+
+        function pauseAudio() {
+            audioPlayer.pause();
+            cassetteTape.classList.remove('playing');
+            statusText.innerText = 'II TẠM DỪNG';
+            statusText.classList.add('blink');
+            isPlaying = false;
+        }
+
+        function stopAudio() {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+            cassetteTape.classList.remove('playing');
+            statusText.innerText = 'CLICK VÀO BĂNG ĐỂ NGHE ▶';
+            statusText.classList.add('blink');
+            isPlaying = false;
+        }
+
+        function replayAudio() {
+            stopAudio();
+            playAudio();
+        }
+
+        // Handle audio ending
+        audioPlayer.addEventListener('ended', () => {
+            cassetteTape.classList.remove('playing');
+            statusText.innerText = 'ĐÃ HẾT BĂNG ■';
+            statusText.classList.add('blink');
+            isPlaying = false;
+        });
+
+        // --- Reset ---
+        function resetApp() {
+            stopAudio();
+            audioUrl = null;
+            audioPlayer.src = "";
+            tapeLabelInput.value = "";
+            fileNameDisplay.innerText = "Chưa chọn tệp...";
+            fileNameDisplay.classList.remove('text-red-500');
+            
+            playerView.classList.add('hidden', 'opacity-0');
+            shareView.classList.add('hidden');
+            creatorView.classList.remove('hidden');
+        }
+
+    </script>
+</body>
+</html>
